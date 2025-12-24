@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CardioAI - Arrhythmia Detection</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="/">
+                <i class="bi bi-heart-pulse-fill me-2" style="color: #4299e1; font-size: 1.5rem;"></i>
+                <span style="font-weight: 600; color: #2d3748;">CardioAI</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#about">About Arrhythmia</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#symptoms">Symptoms</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#prevention">Prevention</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#tool">Our Tool</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link btn btn-outline-primary ms-2" href="{{ url_for('login') }}">Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link btn btn-primary ms-2 text-white" href="{{ url_for('register') }}">Register</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section py-5 mb-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="display-4 fw-bold mb-4">Prediction of <span style="color: #4299e1;">Arrhythmia using dl</span></h1>
+                    <p class="lead mb-4">Our AI-powered tool helps detect potential cardiac arrhythmias using advanced machine learning algorithms. Early detection can save lives.</p>
+                    <div class="d-flex gap-3">
+                        <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg">
+                            <i class="bi bi-person-plus me-2"></i>Get Started
+                        </a>
+                        <a href="#about" class="btn btn-outline-secondary btn-lg">
+                            <i class="bi bi-info-circle me-2"></i>Learn More
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-6 mt-5 mt-lg-0 text-center">
+                    <img src="{{ url_for('static', filename='images/heart-illustration.png') }}" alt="Heart Illustration" class="img-fluid" style="max-height: 400px;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Arrhythmia Section -->
+    <section id="about" class="py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center">
+                    <h2 class="section-title">What is Arrhythmia?</h2>
+                    <p class="section-subtitle">Understanding Cardiac Rhythm Disorders</p>
+                </div>
+            </div>
+            <div class="row mt-4">
+                <div class="col-lg-6">
+                    <div class="card border-0 h-100">
+                        <div class="card-body">
+                            <h3 class="h4 mb-3"><i class="bi bi-heart-pulse text-primary me-2"></i>Definition</h3>
+                            <p>Arrhythmia is a condition characterized by irregular heart rhythms, where the heart may beat too fast (tachycardia), too slow (bradycardia), or with an irregular pattern. This occurs when the electrical signals that coordinate your heartbeat don't function properly.</p>
+                            
+                            <h3 class="h4 mb-3 mt-4"><i class="bi bi-heart text-primary me-2"></i>Types of Arrhythmia</h3>
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><strong>Atrial Fibrillation:</strong> Irregular and often rapid heart rate</li>
+                                <li class="mb-2"><strong>Atrial Flutter:</strong> Regular but abnormally fast heart rate</li>
+                                <li class="mb-2"><strong>Supraventricular Tachycardia:</strong> Rapid heartbeat originating above the ventricles</li>
+                                <li class="mb-2"><strong>Ventricular Fibrillation:</strong> Rapid, irregular heart rhythm (medical emergency)</li>
+                                <li class="mb-2"><strong>Heart Block:</strong> Delayed or blocked electrical impulses</li>
+                                <li class="mb-2"><strong>Premature Contractions:</strong> Early heartbeats originating in the atria or ventricles</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card border-0 h-100">
+                        <div class="card-body">
+                            <h3 class="h4 mb-3"><i class="bi bi-clipboard2-pulse text-primary me-2"></i>Causes</h3>
+                            <p>Several factors can contribute to the development of arrhythmias:</p>
+                            <ul>
+                                <li>Coronary artery disease</li>
+                                <li>Heart attack or scarring from a previous heart attack</li>
+                                <li>High blood pressure</li>
+                                <li>Congenital heart defects</li>
+                                <li>Diabetes</li>
+                                <li>Sleep apnea</li>
+                                <li>Smoking</li>
+                                <li>Excessive alcohol or caffeine consumption</li>
+                                <li>Drug abuse</li>
+                                <li>Certain medications and supplements</li>
+                                <li>Stress and anxiety</li>
+                                <li>Electrolyte imbalances</li>
+                                <li>Thyroid problems (hyperthyroidism or hypothyroidism)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Symptoms Section -->
+    <section id="symptoms" class="py-5 bg-light">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center">
+                    <h2 class="section-title">Symptoms</h2>
+                    <p class="section-subtitle">Recognizing the Warning Signs</p>
+                </div>
+            </div>
+            <div class="row mt-4">
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body text-center">
+                            <div class="icon-box mb-3">
+                                <i class="bi bi-heart-pulse-fill" style="font-size: 2.5rem; color: #4299e1;"></i>
+                            </div>
+                            <h4>Palpitations</h4>
+                            <p>Feeling of racing, pounding, fluttering, or skipping beats in your chest</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body text-center">
+                            <div class="icon-box mb-3">
+                                <i class="bi bi-lightbulb-fill" style="font-size: 2.5rem; color: #4299e1;"></i>
+                            </div>
+                            <h4>Lightheadedness</h4>
+                            <p>Feeling dizzy, faint, or like you might pass out</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body text-center">
+                            <div class="icon-box mb-3">
+                                <i class="bi bi-lungs-fill" style="font-size: 2.5rem; color: #4299e1;"></i>
+                            </div>
+                            <h4>Shortness of Breath</h4>
+                            <p>Difficulty breathing, especially during physical activity or when lying down</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body text-center">
+                            <div class="icon-box mb-3">
+                                <i class="bi bi-droplet-fill" style="font-size: 2.5rem; color: #4299e1;"></i>
+                            </div>
+                            <h4>Chest Pain</h4>
+                            <p>Discomfort, pressure, or pain in the chest</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body text-center">
+                            <div class="icon-box mb-3">
+                                <i class="bi bi-emoji-dizzy-fill" style="font-size: 2.5rem; color: #4299e1;"></i>
+                            </div>
+                            <h4>Fatigue</h4>
+                            <p>Unusual tiredness or weakness</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body text-center">
+                            <div class="icon-box mb-3">
+                                <i class="bi bi-person-fill-exclamation" style="font-size: 2.5rem; color: #4299e1;"></i>
+                            </div>
+                            <h4>Anxiety</h4>
+                            <p>Feeling anxious, especially when paired with other symptoms</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-3">
+                <div class="col-12 text-center">
+                    <div class="alert alert-warning">
+                        <i class="bi bi-exclamation-triangle me-2"></i>
+                        <strong>Important:</strong> Seek emergency medical help if you experience severe symptoms like chest pain, severe shortness of breath, or fainting.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prevention Section -->
+    <section id="prevention" class="py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center">
+                    <h2 class="section-title">Prevention & Management</h2>
+                    <p class="section-subtitle">Steps to Maintain Heart Health</p>
+                </div>
+            </div>
+            <div class="row mt-4">
+                <div class="col-lg-6">
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h3 class="h4 mb-3"><i class="bi bi-shield-check text-primary me-2"></i>Lifestyle Changes</h3>
+                            <ul class="feature-list">
+                                <li>
+                                    <div class="feature-icon"><i class="bi bi-heart-fill"></i></div>
+                                    <div class="feature-text">
+                                        <h5>Heart-Healthy Diet</h5>
+                                        <p>Focus on fruits, vegetables, whole grains, lean proteins, and limit sodium, sugar, and unhealthy fats.</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="feature-icon"><i class="bi bi-activity"></i></div>
+                                    <div class="feature-text">
+                                        <h5>Regular Exercise</h5>
+                                        <p>Aim for at least 150 minutes of moderate-intensity exercise per week.</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="feature-icon"><i class="bi bi-slash-circle"></i></div>
+                                    <div class="feature-text">
+                                        <h5>Avoid Tobacco</h5>
+                                        <p>Quit smoking and avoid exposure to secondhand smoke.</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="feature-icon"><i class="bi bi-cup"></i></div>
+                                    <div class="feature-text">
+                                        <h5>Limit Alcohol and Caffeine</h5>
+                                        <p>Moderate consumption or abstain if recommended by your doctor.</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h3 class="h4 mb-3"><i class="bi bi-clipboard2-heart text-primary me-2"></i>Medical Management</h3>
+                            <ul class="feature-list">
+                                <li>
+                                    <div class="feature-icon"><i class="bi bi-clipboard2-check"></i></div>
+                                    <div class="feature-text">
+                                        <h5>Regular Check-ups</h5>
+                                        <p>Schedule routine visits with your healthcare provider for heart health monitoring.</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="feature-icon"><i class="bi bi-capsule"></i></div>
+                                    <div class="feature-text">
+                                        <h5>Medication Adherence</h5>
+                                        <p>Take medications as prescribed by your doctor to manage heart conditions.</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="feature-icon"><i class="bi bi-graph-up"></i></div>
+                                    <div class="feature-text">
+                                        <h5>Manage Underlying Conditions</h5>
+                                        <p>Control blood pressure, cholesterol, and diabetes to reduce arrhythmia risk.</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="feature-icon"><i class="bi bi-wind"></i></div>
+                                    <div class="feature-text">
+                                        <h5>Stress Management</h5>
+                                        <p>Practice stress-reduction techniques like meditation, yoga, or deep breathing exercises.</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Tool Section -->
+    <section id="tool" class="py-5 bg-light">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center">
+                    <h2 class="section-title">Our Arrhythmia Detection Tool</h2>
+                    <p class="section-subtitle">How AI Helps in Early Detection</p>
+                </div>
+            </div>
+            <div class="row mt-4 align-items-center">
+                <div class="col-lg-6">
+                    <img src="{{ url_for('static', filename='images/ai-prediction.png') }}" alt="AI Prediction" class="img-fluid rounded">
+                </div>
+                <div class="col-lg-6">
+                    <div class="feature-box">
+                        <h3 class="mb-4">How Our Tool Works</h3>
+                        <p>Our AI-powered arrhythmia detection system uses advanced machine learning algorithms to analyze patient data and identify patterns associated with cardiac arrhythmias.</p>
+
+                        <div class="d-flex align-items-center mt-4">
+                            <div class="step-icon">1</div>
+                            <div class="ms-3">
+                                <h5>Input Patient Data</h5>
+                                <p>Enter relevant physiological measurements and patient information.</p>
+                            </div>
+                        </div>
+
+                        <div class="d-flex align-items-center mt-3">
+                            <div class="step-icon">2</div>
+                            <div class="ms-3">
+                                <h5>AI Analysis</h5>
+                                <p>Our Random Forest algorithm analyzes the data for patterns associated with arrhythmia.</p>
+                            </div>
+                        </div>
+
+                        <div class="d-flex align-items-center mt-3">
+                            <div class="step-icon">3</div>
+                            <div class="ms-3">
+                                <h5>Get Results</h5>
+                                <p>Receive a prediction with confidence level and key contributing factors.</p>
+                            </div>
+                        </div>
+
+                        <div class="mt-4">
+                            <a href="{{ url_for('register') }}" class="btn btn-primary">
+                                <i class="bi bi-box-arrow-in-right me-2"></i>Try Our Tool
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-5 bg-primary text-white">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center">
+                    <h2 class="mb-3">Ready to Start?</h2>
+                    <p class="lead mb-4">Register now to access our Arrhythmia Detection Tool and take a step towards better heart health monitoring.</p>
+                    <div class="d-flex justify-content-center gap-3">
+                        <a href="{{ url_for('register') }}" class="btn btn-light text-primary btn-lg">
+                            <i class="bi bi-person-plus me-2"></i>Register
+                        </a>
+                        <a href="{{ url_for('login') }}" class="btn btn-outline-light btn-lg">
+                            <i class="bi bi-box-arrow-in-right me-2"></i>Login
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer py-5 bg-dark text-white">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="bi bi-heart-pulse-fill me-2" style="font-size: 2rem;"></i>
+                        <h4 class="mb-0">CardioAI</h4>
+                    </div>
+                    <p>Advanced AI-powered tool for cardiac arrhythmia detection and heart health monitoring.</p>
+                    <div class="social-icons">
+                        <a href="#" class="me-2"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="me-2"><i class="bi bi-twitter"></i></a>
+                        <a href="#" class="me-2"><i class="bi bi-linkedin"></i></a>
+                        <a href="#" class="me-2"><i class="bi bi-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4 mb-md-0">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#about" class="text-white">About Arrhythmia</a></li>
+                        <li><a href="#symptoms" class="text-white">Symptoms</a></li>
+                        <li><a href="#prevention" class="text-white">Prevention</a></li>
+                        <li><a href="#tool" class="text-white">Our Tool</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4 mb-md-0">
+                    <h5>Resources</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white">Blog</a></li>
+                        <li><a href="#" class="text-white">Research</a></li>
+                        <li><a href="#" class="text-white">FAQ</a></li>
+                        <li><a href="#" class="text-white">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-4">
+                    <h5>Disclaimer</h5>
+                    <p class="small">This tool is for educational and research purposes only. The results should not be used for medical diagnosis without consultation with a qualified healthcare professional.</p>
+                    <p class="small">© 2023 CardioAI. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Additional CSS for this page -->
+    <style>
+        .hero-section {
+            background: linear-gradient(to right, #f8f9fa, #e3f2fd);
+            padding: 80px 0;
+            border-radius: 0 0 50px 50px;
+        }
+        
+        .section-title {
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 10px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(to right, #4299e1, #667eea);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .section-subtitle {
+            color: #718096;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+        
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .feature-list li {
+            display: flex;
+            margin-bottom: 20px;
+        }
+        
+        .feature-icon {
+            background-color: #e3f2fd;
+            color: #4299e1;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .feature-text {
+            flex: 1;
+        }
+        
+        .step-icon {
+            background-color: #4299e1;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+        
+        .social-icons a {
+            color: white;
+            font-size: 1.3rem;
+        }
+        
+        .social-icons a:hover {
+            color: #4299e1;
+        }
+        
+        .footer a {
+            text-decoration: none;
+        }
+        
+        .footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html> 
